@@ -199,8 +199,13 @@ class MoodFacePainter extends CustomPainter {
         ..lineTo(size.width * 0.81, size.height * 0.20)
         ..lineTo(size.width * 0.77, size.height * 0.24)
         ..close();
-      canvas.drawPath(sparkleLeft, strokePaint..style = PaintingStyle.stroke);
-      canvas.drawPath(sparkleRight, strokePaint..style = PaintingStyle.stroke);
+      final Paint sparklePaint = Paint()
+        ..color = strokePaint.color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokePaint.strokeWidth
+        ..strokeCap = strokePaint.strokeCap;
+      canvas.drawPath(sparkleLeft, sparklePaint);
+      canvas.drawPath(sparkleRight, sparklePaint);
       return;
     }
 
