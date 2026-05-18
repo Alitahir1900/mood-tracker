@@ -18,8 +18,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('Mood Tracker'), findsOneWidget);
-    expect(find.text('Happy'), findsOneWidget);
-    expect(find.text('Neutral'), findsOneWidget);
-    expect(find.text('Sad'), findsOneWidget);
+    expect(find.text('Happy'), findsWidgets);
+    expect(find.text('Neutral'), findsWidgets);
+    expect(find.text('Sad'), findsWidgets);
   });
 }

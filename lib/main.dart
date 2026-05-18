@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'screens/mood_tracker_screen.dart';
 import 'services/mood_storage.dart';
@@ -18,7 +19,17 @@ class MyApp extends StatelessWidget {
       title: 'Mood Tracker',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E5D9F)),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF6E54F8),
+          brightness: Brightness.light,
+          surface: const Color(0xFFF7F2EA),
+        ),
+        scaffoldBackgroundColor: const Color(0xFFF7F2EA),
+        textTheme: GoogleFonts.spaceGroteskTextTheme().apply(
+          bodyColor: const Color(0xFF182130),
+          displayColor: const Color(0xFF182130),
+        ),
+        appBarTheme: const AppBarTheme(backgroundColor: Colors.transparent),
         useMaterial3: true,
       ),
       home: const _AppBootstrap(),

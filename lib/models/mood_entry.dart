@@ -14,6 +14,17 @@ extension MoodTypeMetadata on MoodType {
     }
   }
 
+  String get subtitle {
+    switch (this) {
+      case MoodType.happy:
+        return 'Bright, open, and energized';
+      case MoodType.neutral:
+        return 'Steady, calm, and balanced';
+      case MoodType.sad:
+        return 'Quiet, low, and reflective';
+    }
+  }
+
   Color get accentColor {
     switch (this) {
       case MoodType.happy:

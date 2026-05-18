@@ -81,60 +81,102 @@ class _TimelineEntryCardState extends State<TimelineEntryCard>
         return Transform.scale(scale: _scale.value, child: child);
       },
       child: Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           onTap: widget.onTap,
           child: Container(
-            width: 140,
-            padding: const EdgeInsets.all(12),
+            width: 156,
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(24),
               border: Border.all(
-                color: accent.withValues(alpha: 0.5),
-                width: 2,
+                color: accent.withValues(alpha: 0.24),
+                width: 1.3,
               ),
               gradient: LinearGradient(
-                colors: <Color>[accent.withValues(alpha: 0.18), Colors.white],
+                colors: <Color>[
+                  Colors.white.withValues(alpha: 0.88),
+                  accent.withValues(alpha: 0.10),
+                ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                  color: accent.withValues(alpha: 0.18),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
+                  color: accent.withValues(alpha: 0.15),
+                  blurRadius: 24,
+                  offset: const Offset(0, 12),
                 ),
               ],
             ),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
-                  _formatDate(widget.entry.date),
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                    letterSpacing: 0.2,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        _formatDate(widget.entry.date),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 11,
+                          color: accent,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      Icons.auto_awesome,
+                      size: 16,
+                      color: accent.withValues(alpha: 0.85),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 10),
+                const Spacer(),
                 Center(
                   child: MoodFace(
                     mood: widget.entry.mood,
                     accentColor: accent,
-                    size: 64,
+                    size: 72,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  widget.entry.mood.label,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 18,
+                    letterSpacing: -0.4,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  widget.entry.mood.subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Color(0xFF687480),
+                    fontSize: 12,
+                    height: 1.3,
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  widget.entry.mood.label,
+                  'Tap to replay',
                   style: TextStyle(
-                    fontWeight: FontWeight.w700,
                     color: accent,
-                    fontSize: 14,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.4,
                   ),
                 ),
               ],
